@@ -1498,6 +1498,44 @@
                     <span class="opcion-emoji">💬</span>
                     Inglés
                 </button>
+                <button class="opcion" onclick="irA('menu-1basico-ciencias')">
+                    <span class="opcion-emoji">🔬</span>
+                    Ciencias
+                </button>
+            </div>
+        </div>
+
+        <!-- SUBMENÚ 1º BÁSICO: CIENCIAS -->
+        <div id="menu-1basico-ciencias" class="seccion">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+                <h1>🔬 Ciencias · 1º Básico</h1>
+                <button class="btn btn-volver" onclick="irA('menu-1basico')">← Volver</button>
+            </div>
+
+            <div class="menu-principal">
+                <button class="opcion" onclick="irA('menu-1basico-dianoche')">
+                    <span class="opcion-emoji">🌗</span>
+                    El Día y la Noche
+                </button>
+            </div>
+        </div>
+
+        <!-- SUBMENÚ 1º BÁSICO: EL DÍA Y LA NOCHE -->
+        <div id="menu-1basico-dianoche" class="seccion">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+                <h1>🌗 El Día y la Noche · 1º Básico</h1>
+                <button class="btn btn-volver" onclick="irA('menu-1basico-ciencias')">← Volver</button>
+            </div>
+
+            <div class="menu-principal">
+                <button class="opcion" onclick="irA('contenidos-cn1')">
+                    <span class="opcion-emoji">📖</span>
+                    Contenidos
+                </button>
+                <button class="opcion" onclick="mostrarModuloCn1Prueba()">
+                    <span class="opcion-emoji">📝</span>
+                    Prueba de Práctica (30 puntos)
+                </button>
             </div>
         </div>
 
@@ -4388,6 +4426,185 @@
         <!-- SUBMÓDULOS DE INGLÉS 1° (se crean desde el script) -->
         <div id="modulos-ingles1"></div>
         <div id="modulos-mat1"></div>
+
+        <!-- EL DÍA Y LA NOCHE (CIENCIAS 1° BÁSICO): CONTENIDOS DEL LIBRO Y DEL CUADERNO -->
+        <div id="contenidos-cn1" class="seccion">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; gap: 10px; flex-wrap: wrap;">
+                <h1>📖 Contenidos · El Día y la Noche</h1>
+                <button class="btn btn-volver" onclick="irA('menu-1basico-dianoche')">← Volver</button>
+            </div>
+
+            <div class="micro-pestanas">
+                <button class="micro-pestana activa" onclick="verTemaEstudio('contenidos-cn1', 0)">☀️ Día y noche</button>
+                <button class="micro-pestana" onclick="verTemaEstudio('contenidos-cn1', 1)">🌍 La Tierra gira</button>
+                <button class="micro-pestana" onclick="verTemaEstudio('contenidos-cn1', 2)">🌅 Momentos del día</button>
+                <button class="micro-pestana" onclick="verTemaEstudio('contenidos-cn1', 3)">🧒 Actividades</button>
+                <button class="micro-pestana" onclick="verTemaEstudio('contenidos-cn1', 4)">🦉 Animales</button>
+                <button class="micro-pestana" onclick="verTemaEstudio('contenidos-cn1', 5)">🌸 Plantas y estaciones</button>
+            </div>
+
+            <!-- TEMA 1 -->
+            <div class="micro-tema activo">
+                <div class="micro-bloque" style="border-left-color: #2d7d9a;">
+                    <h3>¿Qué cambios provoca el Sol?</h3>
+                    <p>El <strong>Sol</strong> ilumina la Tierra. Cuando hay luz del Sol es de <strong>día</strong>; cuando no llega su luz, es de <strong>noche</strong>. La <strong>luminosidad</strong> (cuánta luz hay) nos ayuda a saber si es de día o de noche.</p>
+                    <div class="cn-dos" id="cn1-escenas"></div>
+                </div>
+                <div class="micro-bloque" style="border-left-color: #2d7d9a;">
+                    <h3>El cielo de día y de noche</h3>
+                    <table class="h5-tabla">
+                        <tr><th>☀️ De día</th><th>🌙 De noche</th></tr>
+                        <tr><td>El cielo está <strong>claro</strong> (celeste).</td><td>El cielo está <strong>oscuro</strong>.</td></tr>
+                        <tr><td>Vemos el <strong>Sol</strong> y a veces nubes.</td><td>Vemos la <strong>Luna</strong> y las <strong>estrellas</strong>.</td></tr>
+                        <tr><td>Hace más calor.</td><td>Hace más frío.</td></tr>
+                        <tr><td>No necesitamos encender la luz.</td><td>Encendemos la luz para ver.</td></tr>
+                    </table>
+                    <ul>
+                        <li>La <strong>Luna</strong> se puede ver en el día y en la noche, y durante el mes se ve de diferentes formas.</li>
+                        <li>Las <strong>estrellas</strong> siguen en el cielo de día, pero no las vemos porque la luz del Sol es muy fuerte. Es como una linterna encendida en una sala con la luz prendida: casi no se nota.</li>
+                    </ul>
+                </div>
+                <button class="alg-boton alg-comenzar" onclick="verTemaEstudio('contenidos-cn1', 1)">Siguiente →</button>
+            </div>
+
+            <!-- TEMA 2 -->
+            <div class="micro-tema">
+                <div class="micro-bloque" style="border-left-color: #1a3c6e;">
+                    <span class="dino-etiqueta dino-cuaderno">📒 Del cuaderno</span>
+                    <h3>¿Cómo ocurre el día y la noche?</h3>
+                    <p>Ocurre por la <strong>rotación</strong> de la Tierra, que dura <strong>24 horas</strong>.</p>
+                </div>
+                <div class="micro-bloque" style="border-left-color: #1a3c6e;">
+                    <h3>La Tierra gira como un trompo</h3>
+                    <div class="cn-dos">
+                        <div id="cn1-rotacion"></div>
+                        <div id="cn1-globo"></div>
+                    </div>
+                    <ul>
+                        <li>La Tierra gira en torno a sí misma todo el tiempo, como un trompo. Una vuelta dura más o menos 24 horas: ese movimiento se llama <strong>rotación</strong>.</li>
+                        <li>El Sol ilumina solo la mitad de la Tierra: en la parte iluminada es de <strong>día</strong> y en la otra es de <strong>noche</strong>. Por eso el Sol no puede iluminar toda la Tierra al mismo tiempo.</li>
+                        <li>En la sala se puede hacer un modelo: la <strong>linterna</strong> representa al <strong>Sol</strong> y una <strong>esfera</strong> (de plumavit o una fruta redonda) representa a la <strong>Tierra</strong>. Al girar la esfera, una marca X pasa del lado iluminado (día) al lado oscuro (noche).</li>
+                    </ul>
+                </div>
+                <button class="alg-boton alg-comenzar" onclick="verTemaEstudio('contenidos-cn1', 2)">Siguiente →</button>
+            </div>
+
+            <!-- TEMA 3 -->
+            <div class="micro-tema">
+                <div class="micro-bloque" style="border-left-color: #c98a00;">
+                    <span class="dino-etiqueta dino-cuaderno">📒 Del cuaderno</span>
+                    <h3>Momentos del día</h3>
+                    <p>Depende de la posición del Sol.</p>
+                    <ol>
+                        <li><strong>Amanecer</strong> = comienza la mañana.</li>
+                        <li><strong>Mediodía</strong> = 12:00 del día.</li>
+                        <li><strong>Anochecer</strong> = se oculta el Sol.</li>
+                    </ol>
+                </div>
+                <div class="micro-bloque" style="border-left-color: #c98a00;">
+                    <h3>El Sol cambia de posición durante el día</h3>
+                    <div class="cn-tarjetas" id="cn1-momentos"></div>
+                    <ul style="margin-top: 10px;">
+                        <li><strong>Amanecer:</strong> el Sol «sale» y comienza la mañana. El cielo se pone anaranjado y canta el gallo.</li>
+                        <li><strong>Mediodía:</strong> son las 12:00 y el Sol está más alto. Después empieza la tarde.</li>
+                        <li><strong>Anochecer:</strong> el Sol se «pone» (se oculta) y comienza la noche. Se encienden las luces.</li>
+                        <li><strong>Noche:</strong> ya no se ve el Sol y está oscuro.</li>
+                    </ul>
+                    <p>La posición del Sol, la luminosidad y la temperatura nos ayudan a reconocer los momentos del día.</p>
+                </div>
+                <button class="alg-boton alg-comenzar" onclick="verTemaEstudio('contenidos-cn1', 3)">Siguiente →</button>
+            </div>
+
+            <!-- TEMA 4 -->
+            <div class="micro-tema">
+                <div class="micro-bloque" style="border-left-color: #a05a2c;">
+                    <h3>¿Qué hacemos en el día y en la noche?</h3>
+                    <div class="cn-dos">
+                        <div>
+                            <p><strong>☀️ De día</strong> realizamos más actividades:</p>
+                            <ul class="cn-lista-act">
+                                <li>🥣 Tomar desayuno</li><li>🏫 Ir al colegio</li><li>🍽️ Almorzar</li>
+                                <li>🚲 Andar en bicicleta y jugar en la plaza</li><li>🏊 Bañarse en la piscina</li><li>🫧 Hacer burbujas y 🪁 elevar volantines</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <p><strong>🌙 De noche</strong> descansamos:</p>
+                            <ul class="cn-lista-act">
+                                <li>🍲 Cenar</li><li>🛁 Ducharse o bañarse</li><li>🪥 Lavarse los dientes</li>
+                                <li>🛌 Ponerse el pijama</li><li>😴 Dormir</li><li>🔥 Algunas veces: hacer una fogata o mirar las estrellas</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <p>Para saber si una actividad ocurre de día o de noche, mira el entorno: si el cielo está claro u oscuro, y si hay luces encendidas.</p>
+                    <p>La noche no es un buen momento para estudiar: el cuerpo está cansado y necesita dormir.</p>
+                </div>
+                <button class="alg-boton alg-comenzar" onclick="verTemaEstudio('contenidos-cn1', 4)">Siguiente →</button>
+            </div>
+
+            <!-- TEMA 5 -->
+            <div class="micro-tema">
+                <div class="micro-bloque" style="border-left-color: #2f6f4e;">
+                    <h3>☀️ Animales diurnos</h3>
+                    <p>Están activos principalmente en el <strong>día</strong>. Por ejemplo: llama, carpintero negro, coipo, colibrí (picaflor), queltehue, y también la vaca, el caballo y las gallinas.</p>
+                    <div class="cn-tarjetas" id="cn1-diurnos"></div>
+                </div>
+                <div class="micro-bloque" style="border-left-color: #1a3c6e;">
+                    <h3>🌙 Animales nocturnos</h3>
+                    <p>Realizan casi todas sus actividades en la <strong>noche</strong>. Por ejemplo: chinchilla, monito del monte, tucúquere, chuncho, lechuza y murciélago.</p>
+                    <div class="cn-tarjetas" id="cn1-nocturnos"></div>
+                    <table class="h5-tabla" style="margin-top: 12px;">
+                        <tr><th>Un animal nocturno, de noche…</th><th>…y de día</th></tr>
+                        <tr><td>🦉 Caza · 🍽️ busca su alimento · 🌲 se desplaza · ⚡ está más activo</td><td>😴 Duerme · 🪹 descansa en su refugio</td></tr>
+                    </table>
+                    <p>¡Diurnos o nocturnos, recuerda cuidar y respetar a todos los seres vivos!</p>
+                </div>
+                <div class="micro-bloque" style="border-left-color: #c98a00;">
+                    <h3>Fábula: el colibrí y el fuego</h3>
+                    <p>En un gran incendio en la selva, todos los animales huían. El colibrí iba y venía al lago: llevaba agua en su pequeño pico para echarla al fuego. El jaguar se rio, pero el colibrí le contestó que solo no podía apagarlo, pero que la selva era su hogar y tenía que hacer su parte. El colibrí es un animal <strong>diurno</strong>. La lección: cada uno puede ayudar a cuidar el planeta.</p>
+                </div>
+                <button class="alg-boton alg-comenzar" onclick="verTemaEstudio('contenidos-cn1', 5)">Siguiente →</button>
+            </div>
+
+            <!-- TEMA 6 -->
+            <div class="micro-tema">
+                <p style="font-size: 14px; color: #555; margin: 0 0 12px 0;">Esto está en el libro y en el cuaderno, pero no en la pauta de la prueba.</p>
+                <div class="micro-bloque" style="border-left-color: #c2185b;">
+                    <h3>¿Cómo influyen el día y la noche en las plantas?</h3>
+                    <p>Hay plantas que <strong>abren sus pétalos al amanecer</strong> y los cierran al anochecer, como los <strong>nenúfares</strong> y las <strong>gazanias</strong>. Otras los <strong>abren al atardecer</strong> y los cierran con la salida del Sol, como el <strong>dondiego de noche</strong> y la <strong>dama de noche</strong>.</p>
+                    <div class="cn-tarjetas">
+                        <div class="cn-tarjeta"><img src="img/ciencias1/nenufar.jpg" alt="Nenúfar" loading="lazy">Nenúfares<small>abren de día</small></div>
+                        <div class="cn-tarjeta"><img src="img/ciencias1/gazania.jpg" alt="Gazania" loading="lazy">Gazanias<small>abren de día</small></div>
+                        <div class="cn-tarjeta"><img src="img/ciencias1/dondiego.jpg" alt="Dondiego de noche" loading="lazy">Dondiego de noche<small>abre al atardecer</small></div>
+                        <div class="cn-tarjeta"><img src="img/ciencias1/damanoche.jpg" alt="Dama de noche" loading="lazy">Dama de noche<small>abre al atardecer</small></div>
+                    </div>
+                </div>
+                <div class="micro-bloque" style="border-left-color: #2f6f4e;">
+                    <span class="dino-etiqueta dino-cuaderno">📒 Del cuaderno</span>
+                    <h3>Las estaciones del año</h3>
+                    <p><strong>Verano</strong> = días largos y temperaturas altas.</p>
+                </div>
+                <div class="micro-bloque" style="border-left-color: #2f6f4e;">
+                    <h3>Verano, otoño, invierno y primavera</h3>
+                    <table class="h5-tabla">
+                        <tr><th>Estación</th><th>¿Cómo es?</th></tr>
+                        <tr><td>☀️ <strong>Verano</strong></td><td>Días largos y temperaturas altas. Los frutos de muchas plantas maduran y podemos comerlos.</td></tr>
+                        <tr><td>🍂 <strong>Otoño</strong></td><td>Las horas de luz y la temperatura comienzan a disminuir. Las hojas de algunos árboles cambian de color y se caen. Usamos ropa un poco más abrigada. Algunas aves, como los rayadores, viajan a lugares más cálidos.</td></tr>
+                        <tr><td>❄️ <strong>Invierno</strong></td><td>Llueve más y en algunos lugares de Chile cae nieve. Las noches son más largas y es la época más fría. Usamos ropa abrigada y calefacción (¡cuidado con la estufa encendida!). Algunos murciélagos buscan un refugio para pasar la temporada.</td></tr>
+                        <tr><td>🌸 <strong>Primavera</strong></td><td>Las horas de luz y la temperatura aumentan. Algunas plantas florecen. Muchos animales hacen nidos y ponen huevos, y otros, como el zarapito, llegan desde otros países.</td></tr>
+                    </table>
+                </div>
+                <button class="alg-boton alg-comenzar" onclick="irA('menu-1basico-dianoche')">✅ Terminé: ir a la prueba →</button>
+
+                <details class="micro-creditos">
+                    <summary>Créditos de las imágenes</summary>
+                    <ul id="cn1-lista-creditos"></ul>
+                    <p>Los dibujos de escenas son propios de Applicatzo.</p>
+                </details>
+            </div>
+        </div>
+
+        <!-- SUBMÓDULOS DE CIENCIAS 1° (se crean desde el script) -->
+        <div id="modulos-ciencias1"></div>
         <div id="modulos-ingles5"></div>
         <div id="modulos-lenguaje5"></div>
 
@@ -15202,6 +15419,414 @@
         const submodulosP7 = Object.keys(familiaP7.definiciones).map(clave => crearSubmoduloEstudio(familiaP7, clave));
 
         // ============================================================
+        // ===== EL DÍA Y LA NOCHE (CIENCIAS NATURALES 1° BÁSICO) =====
+        // ============================================================
+        // Contenidos del libro y del cuaderno, y prueba de práctica de 30 puntos con los 9
+        // indicadores de la pauta. Sin preguntas de alternativas: las actividades son las del
+        // libro (poner ☀️ o 🌙, escribir D o N, ordenar del 1 al 4, pintar el cielo, completar,
+        // marcar en una tabla). Para que ninguna pregunta revele otra: las escenas de la prueba
+        // no dibujan la Luna ni las estrellas (eso se pregunta al representar el cielo), y los
+        // animales de la escena de noche (lechuza y murciélago) no salen en las demás preguntas.
+        const ESTILO_CN1 =
+            '.cn-svg { display: block; width: 100%; height: auto; border-radius: 8px; }' +
+            '.cn-sellos { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }' +
+            '.cn-sello { display: grid; gap: 6px; align-content: start; padding: 8px; border-radius: 10px; background: #f5f7fa; }' +
+            '.cn-sello-texto { font: 600 15px/1.3 Arial, sans-serif; color: #333; text-align: center; }' +
+            '.cn-botones { display: flex; gap: 6px; }' +
+            '.cn-botones .alg-opcion { flex: 1; padding: 8px 6px; font-size: 15px; text-align: center; }' +
+            '.cn-foto { display: block; width: 100%; height: 130px; object-fit: cover; border-radius: 8px; }' +
+            '.cn-emoji { font-size: 54px; line-height: 1.2; text-align: center; }' +
+            '.cn-encabezado { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 12px; font: 600 16px/1.4 Arial, sans-serif; color: #1a3c6e; }' +
+            '.cn-encabezado img { width: 120px; height: 90px; object-fit: cover; border-radius: 8px; }' +
+            '.cn-cielos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }' +
+            '.cn-cielo-panel { display: grid; gap: 8px; padding: 10px; border-radius: 10px; background: #f5f7fa; }' +
+            '.cn-cielo-titulo { font: 700 17px Arial, sans-serif; color: #1a3c6e; text-align: center; }' +
+            '.cn-cielo { position: relative; height: 120px; overflow: hidden; border: 2px dashed #90a4ae; border-radius: 10px; background: #eceff1; }' +
+            '.cn-suelo { position: absolute; left: 0; right: 0; bottom: 0; height: 26px; background: #7cc46b; }' +
+            '.cn-astro { display: none; position: absolute; top: 10px; right: 14px; font-size: 38px; }' +
+            '.cn-cielo-fila { display: grid; gap: 4px; font: 600 14px Arial, sans-serif; color: #555; }' +
+            '.cn-cielo-panel:has(.alg-opcion.elegida .cn-op-claro) .cn-cielo { background: #8fd3ff; border-style: solid; }' +
+            '.cn-cielo-panel:has(.alg-opcion.elegida .cn-op-oscuro) .cn-cielo { background: #13205a; border-style: solid; }' +
+            '.cn-cielo-panel:has(.alg-opcion.elegida .cn-op-sol) .cn-astro-sol { display: block; }' +
+            '.cn-cielo-panel:has(.alg-opcion.elegida .cn-op-estrellas) .cn-astro-estrellas { display: block; }' +
+            '.cn-cielo-panel:has(.alg-opcion.elegida .cn-op-luna) .cn-astro-luna { display: block; }' +
+            '.cn-desc { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }' +
+            '.cn-frase { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 10px; font: 600 16px/1.4 Arial, sans-serif; color: #333; }' +
+            '.cn-frase .alg-opcion { padding: 5px 10px; font-size: 15px; }' +
+            '.cn-rotacion { display: grid; grid-template-columns: 240px 1fr; gap: 14px; align-items: center; }' +
+            '.cn-rotacion p { font: 600 18px/1.6 Arial, sans-serif; color: #333; }' +
+            '.cn-rotacion .mapa-caja { display: inline-flex; width: auto; min-width: 120px; vertical-align: middle; }' +
+            '.cn-secuencia { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }' +
+            '.cn-paso { display: grid; gap: 6px; padding: 6px; border-radius: 10px; background: #f5f7fa; }' +
+            '.cn-paso .mapa-caja { font-size: 22px; min-height: 46px; }' +
+            '.cn-pdf-op { display: inline-block; margin-right: 12px; font-size: 14px; }' +
+            '[id^="modulo-cn1"] .mapa-ficha { font-size: 18px; padding: 10px 16px; }' +
+            '.cn-tarjetas { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; margin-top: 10px; }' +
+            '.cn-tarjeta { background: white; border: 1px solid #ddd; border-radius: 10px; padding: 8px; text-align: center; font: 600 15px Arial, sans-serif; color: #1a3c6e; }' +
+            '.cn-tarjeta img, .cn-tarjeta svg { display: block; width: 100%; height: 120px; object-fit: cover; border-radius: 8px; margin-bottom: 6px; }' +
+            '.cn-tarjeta small { display: block; font-weight: 400; color: #555; margin-top: 4px; }' +
+            '.cn-dos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }' +
+            '.cn-lista-act { margin: 0; padding-left: 4px; list-style: none; }' +
+            '.cn-lista-act li { margin-bottom: 6px; }' +
+            '@media (max-width: 640px) { .cn-cielos, .cn-desc, .cn-rotacion, .cn-dos { grid-template-columns: 1fr; } .cn-secuencia { grid-template-columns: repeat(2, minmax(0, 1fr)); } }';
+
+        document.head.insertAdjacentHTML('beforeend', `<style>${ESTILO_CN1}</style>`);
+
+        // Rutas completas: la versión para imprimir se abre en otra ventana.
+        const fotoCN1 = archivo => new URL('img/ciencias1/' + archivo + '.jpg', document.baseURI).href;
+
+        // ---------- Dibujos propios ----------
+        // La Tierra iluminada por el Sol, con una casita en el lado de día o en el de noche.
+        function svgGloboCN(enDia) {
+            return `<svg class="cn-svg" viewBox="0 0 220 130" role="img" aria-label="La Tierra iluminada por el Sol">
+                <rect width="220" height="130" rx="10" fill="#0d1b3e"/>
+                <g stroke="#ffd54f" stroke-width="3"><line x1="26" y1="34" x2="26" y2="42"/><line x1="26" y1="88" x2="26" y2="96"/><line x1="48" y1="65" x2="56" y2="65"/><line x1="42" y1="49" x2="48" y2="43"/><line x1="42" y1="81" x2="48" y2="87"/></g>
+                <circle cx="26" cy="65" r="16" fill="#ffd54f"/>
+                <defs><clipPath id="cn-lado-noche"><rect x="132" y="0" width="90" height="130"/></clipPath></defs>
+                <circle cx="132" cy="65" r="50" fill="#4fc3f7"/>
+                <path d="M100 40 q12 -10 26 -3 q9 7 1 16 q-10 6 -22 1 z M138 66 q14 -5 20 6 q3 12 -11 16 q-13 0 -9 -22 z M106 84 q7 -5 12 4 q-2 9 -12 4 z M150 30 q10 -2 14 6 q-6 6 -14 -6 z" fill="#66bb6a"/>
+                <circle cx="132" cy="65" r="50" fill="#060c24" opacity="0.75" clip-path="url(#cn-lado-noche)"/>
+                <text x="${enDia ? 108 : 158}" y="72" font-size="22" text-anchor="middle">🏠</text>
+            </svg>`;
+        }
+
+        // El Sol y la Tierra girando sobre sí misma (sin rótulos: la prueba los pregunta).
+        function svgRotacionCN() {
+            return `<svg class="cn-svg" viewBox="0 0 240 140" role="img" aria-label="La Tierra gira sobre sí misma frente al Sol">
+                <rect width="240" height="140" rx="10" fill="#0d1b3e"/>
+                <circle cx="30" cy="70" r="20" fill="#ffd54f"/>
+                <defs>
+                    <clipPath id="cn-rot-noche"><rect x="150" y="0" width="90" height="140"/></clipPath>
+                    <marker id="cn-punta" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#ffffff"/></marker>
+                </defs>
+                <circle cx="150" cy="70" r="46" fill="#4fc3f7"/>
+                <path d="M122 46 q12 -10 24 -3 q8 7 0 15 q-10 5 -20 1 z M156 72 q13 -4 18 6 q3 11 -10 14 q-12 0 -8 -20 z M126 88 q6 -4 11 4 q-2 8 -11 4 z" fill="#66bb6a"/>
+                <circle cx="150" cy="70" r="46" fill="#060c24" opacity="0.75" clip-path="url(#cn-rot-noche)"/>
+                <path d="M112 26 Q150 4 190 28" fill="none" stroke="#ffffff" stroke-width="3" marker-end="url(#cn-punta)"/>
+            </svg>`;
+        }
+
+        // Momentos del día: el Sol cambia de posición. La noche no dibuja la Luna (se pregunta aparte).
+        const MOMENTOS_CN = {
+            amanecer: { nombre: 'Amanecer', cielo: ['#5c6bc0', '#ffb74d'], sol: [32, 84], suelo: '#66bb6a', ventana: '#bbdefb', extra: '<text x="62" y="104" font-size="20">🐓</text>' },
+            mediodia: { nombre: 'Mediodía', cielo: ['#29b6f6', '#b3e5fc'], sol: [80, 22], suelo: '#66bb6a', ventana: '#bbdefb', extra: '' },
+            anochecer: { nombre: 'Anochecer', cielo: ['#3949ab', '#ff8a65'], sol: [128, 84], suelo: '#4e8f4a', ventana: '#ffe082', extra: '' },
+            noche: { nombre: 'Noche', cielo: ['#070b26', '#1a237e'], sol: null, suelo: '#24402a', ventana: '#ffe082', extra: '' }
+        };
+
+        function svgMomentoCN(clave) {
+            const m = MOMENTOS_CN[clave];
+            const sol = m.sol ? `<circle cx="${m.sol[0]}" cy="${m.sol[1]}" r="13" fill="#ffd54f" stroke="#ffb300" stroke-width="2"/>` : '';
+            return `<svg class="cn-svg" viewBox="0 0 160 110" role="img" aria-label="${m.nombre}">
+                <defs><linearGradient id="cn-cielo-${clave}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${m.cielo[0]}"/><stop offset="1" stop-color="${m.cielo[1]}"/></linearGradient></defs>
+                <rect width="160" height="110" fill="url(#cn-cielo-${clave})"/>
+                ${sol}
+                <path d="M0 86 Q40 74 80 84 T160 82 L160 110 L0 110 Z" fill="${m.suelo}"/>
+                <rect x="104" y="70" width="34" height="24" fill="#d7ccc8" stroke="#5d4037" stroke-width="1.5"/>
+                <path d="M100 71 L121 56 L142 71 Z" fill="#c62828" stroke="#5d4037" stroke-width="1.5"/>
+                <rect x="112" y="76" width="9" height="8" fill="${m.ventana}" stroke="#5d4037"/>
+                <rect x="124" y="76" width="9" height="8" fill="${m.ventana}" stroke="#5d4037"/>
+                ${m.extra}
+            </svg>`;
+        }
+
+        // Escena de campo, de día o de noche, para observar y describir (sin Sol, Luna ni estrellas).
+        function svgEscenaCN(dia) {
+            const cielo = dia ? '#9fdcff' : '#0f1748';
+            const suelo = dia ? '#7cc46b' : '#21402b';
+            const ventana = dia ? '#bbdefb' : '#ffe082';
+            const seres = dia
+                ? '<text x="48" y="128" font-size="30">🐄</text><text x="104" y="136" font-size="22">🐔</text><text x="124" y="138" font-size="20">🐔</text><text x="160" y="124" font-size="30">🐴</text><text x="206" y="128" font-size="28">🧑‍🌾</text>'
+                : '<text x="40" y="44" font-size="24">🦇</text><text x="86" y="30" font-size="20">🦇</text><text x="150" y="96" font-size="30">🦉</text>';
+            return `<svg class="cn-svg" viewBox="0 0 240 150" role="img" aria-label="Escena de campo">
+                <rect width="240" height="150" fill="${cielo}"/>
+                <path d="M0 98 Q60 82 120 94 T240 90 L240 150 L0 150 Z" fill="${suelo}"/>
+                <g stroke="${dia ? '#8d6e63' : '#5d4037'}" stroke-width="3"><line x1="0" y1="104" x2="240" y2="104"/><line x1="0" y1="114" x2="240" y2="114"/>
+                <line x1="20" y1="96" x2="20" y2="120"/><line x1="70" y1="96" x2="70" y2="120"/><line x1="120" y1="96" x2="120" y2="120"/><line x1="166" y1="96" x2="166" y2="120"/><line x1="214" y1="96" x2="214" y2="120"/></g>
+                <rect x="178" y="58" width="44" height="32" fill="#d7ccc8" stroke="#5d4037" stroke-width="1.5"/>
+                <path d="M172 60 L200 40 L228 60 Z" fill="#c62828" stroke="#5d4037" stroke-width="1.5"/>
+                <rect x="188" y="66" width="11" height="10" fill="${ventana}" stroke="#5d4037"/><rect x="203" y="66" width="11" height="10" fill="${ventana}" stroke="#5d4037"/>
+                ${seres}
+            </svg>`;
+        }
+
+        // Actividad con su entorno: cielo claro u oscuro (sin astros) y la actividad.
+        function svgActividadCN(a) {
+            const fondo = a.dia ? ['#81d4fa', '#e1f5fe'] : ['#070b26', '#283593'];
+            const id = 'cn-act-' + (a.dia ? 'dia' : 'noche');
+            const brillo = a.brillo ? `<circle cx="80" cy="66" r="34" fill="#ffcc80" opacity="0.35"/>` : '';
+            return `<svg class="cn-svg" viewBox="0 0 160 110" role="img" aria-label="${a.texto}">
+                <defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${fondo[0]}"/><stop offset="1" stop-color="${fondo[1]}"/></linearGradient></defs>
+                <rect width="160" height="110" fill="url(#${id})"/>
+                <rect y="88" width="160" height="22" fill="${a.dia ? '#7cc46b' : '#22402a'}"/>
+                ${brillo}<text x="80" y="82" font-size="46" text-anchor="middle">${a.e}</text>
+            </svg>`;
+        }
+
+        // ---------- Bancos ----------
+        const actividadesEntornoCN = [
+            { e: '🫧', texto: 'Hacer burbujas en el jardín', dia: true },
+            { e: '🏊', texto: 'Bañarse en la piscina', dia: true },
+            { e: '🪁', texto: 'Elevar un volantín', dia: true },
+            { e: '🚲', texto: 'Andar en bicicleta en el parque', dia: true },
+            { e: '🔥', texto: 'Sentarse junto a una fogata', dia: false, brillo: true },
+            { e: '🔦', texto: 'Caminar con una linterna', dia: false, brillo: true },
+            { e: '🔭', texto: 'Mirar el cielo con un telescopio', dia: false },
+            { e: '⛺', texto: 'Acampar en la carpa', dia: false }
+        ];
+        const actividadesGeneralesCN = [
+            { e: '🏫', texto: 'Ir al colegio', dia: true },
+            { e: '🥣', texto: 'Tomar desayuno', dia: true },
+            { e: '🍽️', texto: 'Almorzar', dia: true },
+            { e: '🛝', texto: 'Jugar en la plaza', dia: true },
+            { e: '😴', texto: 'Dormir', dia: false },
+            { e: '🛌', texto: 'Ponerse el pijama', dia: false },
+            { e: '🍲', texto: 'Cenar', dia: false },
+            { e: '🪥', texto: 'Lavarse los dientes antes de dormir', dia: false }
+        ];
+        // Del libro. La lechuza y el murciélago están en la escena de noche: solo salen en contenidos.
+        const animalesCN = [
+            { id: 'llama', nombre: 'Llama', diurno: true }, { id: 'carpintero', nombre: 'Carpintero negro', diurno: true },
+            { id: 'coipo', nombre: 'Coipo', diurno: true }, { id: 'picaflor', nombre: 'Colibrí (picaflor)', diurno: true },
+            { id: 'queltehue', nombre: 'Queltehue', diurno: true },
+            { id: 'chinchilla', nombre: 'Chinchilla', diurno: false }, { id: 'monito', nombre: 'Monito del monte', diurno: false },
+            { id: 'tucuquere', nombre: 'Tucúquere', diurno: false }, { id: 'chuncho', nombre: 'Chuncho', diurno: false }
+        ];
+        const accionesNocturnoCN = [
+            { e: '🦉', texto: 'Sale a cazar', dia: false }, { e: '🍽️', texto: 'Busca su alimento', dia: false },
+            { e: '🌲', texto: 'Se desplaza de un lugar a otro', dia: false }, { e: '⚡', texto: 'Está más activo', dia: false },
+            { e: '😴', texto: 'Duerme', dia: true }, { e: '🪹', texto: 'Descansa en su refugio', dia: true }
+        ];
+
+        // n elementos al azar con al menos uno de día y uno de noche.
+        function mezclaCN(lista, n, esDia) {
+            for (;;) {
+                const elegidos = barajarArreglo(lista).slice(0, n);
+                if (elegidos.some(esDia) && elegidos.some(x => !esDia(x))) return elegidos;
+            }
+        }
+
+        const DIA_NOCHE_CN = ['☀️ Día', '🌙 Noche'];
+
+        function sellosCN(grupo, item, encabezado, filas, opciones) {
+            return filas.map(f => Object.assign({
+                tipo: 'alternativas', seccion: 'item' + item, item, grupo, vista: 'sellos', encabezado,
+                opciones: opciones.slice()
+            }, f));
+        }
+
+        // ---------- Ítems de la prueba ----------
+        const itemLuminosidadCN = () => sellosCN('globos', 1, 'Mira dónde está la casita 🏠. ¿Es de día o de noche ahí?',
+            [0, 1].map(k => {
+                const dia = Math.random() < 0.5;
+                return {
+                    figura: svgGloboCN(dia), texto: `Tierra ${k + 1}`, pregunta: `Tierra ${k + 1}: ¿es de día o de noche en la casita?`,
+                    respuestaCorrecta: dia ? DIA_NOCHE_CN[0] : DIA_NOCHE_CN[1],
+                    explicacion: dia ? 'La casita está en el lado de la Tierra que ilumina el Sol: es de día.' : 'La casita está en el lado de la Tierra que no recibe la luz del Sol: es de noche.'
+                };
+            }), DIA_NOCHE_CN);
+
+        const itemRotacionCN = () => casillerosEstudio('rotacion', [{
+            nodo: 'rot', c: 'rotación', d: '¿Por qué ocurren el día y la noche?',
+            nota: 'Ocurre por la rotación de la Tierra, que dura 24 horas: la Tierra gira sobre sí misma, como un trompo.'
+        }], { titulo: 'Rotación', fijos: ['rot'], extras: barajarArreglo(['Luna', 'lluvia', 'nube']).slice(0, 2), seccion: 'item2', item: 2 });
+
+        function htmlRotacionCN(lista, modo, opciones) {
+            const ej = lista.find(e => e.tipo === 'mapa' && e.actividad === 'rotacion');
+            const caja = cajaCompletar(lista, 'rotacion', 'rot', ej.respuestaCorrecta, modo, opciones).replace(/<span class="mapa-num">\d+<\/span>/, '');
+            return `<div class="cn-rotacion completar-bloque">${svgRotacionCN()}<p>El día y la noche ocurren por la ${caja} de la Tierra, que dura 24 horas.</p></div>`;
+        }
+
+        const CLASES_CIELO_CN = { 'Claro': 'claro', 'Oscuro': 'oscuro', '☀️ El Sol': 'sol', '⭐ Las estrellas': 'estrellas', '🌙⭐ La Luna y las estrellas': 'luna' };
+
+        const itemCieloCN = () => {
+            const comun = { tipo: 'alternativas', seccion: 'item3', item: 3, grupo: 'cielo', vista: 'cielo' };
+            return [
+                Object.assign({}, comun, { parte: 'diaColor', pregunta: 'Cielo de día: ¿de qué color lo pintas?', opciones: ['Claro', 'Oscuro'], respuestaCorrecta: 'Claro', explicacion: 'De día, la luz del Sol ilumina el cielo: se ve claro (celeste).' }),
+                Object.assign({}, comun, { parte: 'diaAstro', pregunta: 'Cielo de día: ¿qué astro dibujas?', opciones: ['☀️ El Sol', '⭐ Las estrellas'], respuestaCorrecta: '☀️ El Sol', explicacion: 'De día se ve el Sol. Las estrellas no se ven porque la luz del Sol es muy fuerte.' }),
+                Object.assign({}, comun, { parte: 'nocheColor', pregunta: 'Cielo de noche: ¿de qué color lo pintas?', opciones: ['Claro', 'Oscuro'], respuestaCorrecta: 'Oscuro', explicacion: 'De noche no llega la luz del Sol: el cielo se ve oscuro.' }),
+                Object.assign({}, comun, { parte: 'nocheAstro', pregunta: 'Cielo de noche: ¿qué astros dibujas?', opciones: ['☀️ El Sol', '🌙⭐ La Luna y las estrellas'], respuestaCorrecta: '🌙⭐ La Luna y las estrellas', explicacion: 'De noche se ven la Luna y las estrellas.' })
+            ];
+        };
+
+        const itemEntornoCN = () => sellosCN('entorno', 4, 'Mira el entorno de cada actividad. Pon ☀️ si ocurre de día o 🌙 si ocurre de noche.',
+            mezclaCN(actividadesEntornoCN, 3, a => a.dia).map(a => ({
+                figura: svgActividadCN(a), texto: a.texto, pregunta: `¿De día o de noche? ${a.texto}`,
+                respuestaCorrecta: a.dia ? DIA_NOCHE_CN[0] : DIA_NOCHE_CN[1],
+                explicacion: a.dia ? 'El cielo está claro: es de día.' : 'Está oscuro: es de noche.'
+            })), DIA_NOCHE_CN);
+
+        const itemMomentosCN = () => {
+            const nodos = ['amanecer', 'mediodia', 'anochecer', 'noche'].map((m, i) => ({
+                nodo: m, c: String(i + 1), d: MOMENTOS_CN[m].nombre,
+                nota: { amanecer: 'Amanecer: «sale» el Sol y comienza la mañana.', mediodia: 'Mediodía: las 12:00 del día, el Sol está más alto. Luego empieza la tarde.', anochecer: 'Anochecer: se «pone» (se oculta) el Sol y comienza la noche.', noche: 'Noche: ya no se ve el Sol y está oscuro.' }[m]
+            }));
+            const lista = barajarArreglo(casillerosEstudio('secuencia', nodos, { titulo: 'Momentos del día', fijos: nodos.map(n => n.nodo), seccion: 'item5', item: 5 }));
+            lista[0].opciones.sort((a, b) => a - b);
+            return lista;
+        };
+
+        function htmlSecuenciaCN(lista, modo, opciones) {
+            const pedidas = lista.filter(e => e.tipo === 'mapa' && e.actividad === 'secuencia');
+            return `<div class="cn-secuencia completar-bloque">${pedidas.map(ej =>
+                `<div class="cn-paso">${svgMomentoCN(ej.nodo)}${modo === 'resuelto' ? `<div class="cn-sello-texto">${MOMENTOS_CN[ej.nodo].nombre}</div>` : ''}` +
+                `${cajaCompletar(lista, 'secuencia', ej.nodo, ej.respuestaCorrecta, modo, opciones).replace(/<span class="mapa-num">\d+<\/span>/, '')}</div>`).join('')}</div>`;
+        }
+
+        const itemActividadesCN = () => sellosCN('actividades', 6, '¿Cuándo se hace generalmente cada actividad? Pon ☀️ o 🌙.',
+            mezclaCN(actividadesGeneralesCN, 4, a => a.dia).map(a => ({
+                figura: `<div class="cn-emoji">${a.e}</div>`, texto: a.texto, pregunta: `¿De día o de noche? ${a.texto}`,
+                respuestaCorrecta: a.dia ? DIA_NOCHE_CN[0] : DIA_NOCHE_CN[1],
+                explicacion: a.dia ? `${a.texto}: lo hacemos de día.` : `${a.texto}: lo hacemos de noche.`
+            })), DIA_NOCHE_CN);
+
+        // Observa y describe: 5 frases sobre una escena de día o de noche.
+        const frasesEscenaCN = [
+            { antes: 'Es de', despues: '.', dia: 'día', noche: 'noche', nota: 'Se sabe por la luminosidad del cielo.' },
+            { antes: 'El cielo está', despues: '.', dia: 'claro', noche: 'oscuro', nota: 'De día el cielo está claro; de noche, oscuro.' },
+            { antes: 'Hace más', despues: '.', dia: 'calor', noche: 'frío', nota: 'De noche no llega la luz del Sol y hace más frío.' },
+            { antes: 'Los animales que se ven son', despues: '.', dia: 'diurnos', noche: 'nocturnos', nota: 'De día se ven animales diurnos (vaca, gallinas, caballo); de noche, nocturnos (lechuza, murciélagos).' },
+            { antes: 'La luz de la casa está', despues: '.', dia: 'apagada', noche: 'encendida', nota: 'De noche encendemos la luz porque está oscuro; de día basta la luz del Sol.' }
+        ];
+
+        const itemDescribirCN = () => {
+            const dia = Math.random() < 0.5;
+            const figura = svgEscenaCN(dia);
+            return frasesEscenaCN.map((f, k) => ({
+                tipo: 'alternativas', seccion: 'item7', item: 7, grupo: 'escena', vista: 'descripcion', figura, frase: f,
+                pregunta: `Escena: ${f.antes} ___${f.despues}`, opciones: barajarArreglo([f.dia, f.noche]),
+                respuestaCorrecta: dia ? f.dia : f.noche, explicacion: f.nota
+            }));
+        };
+
+        // Animales diurnos y nocturnos; el nocturno del ítem 9 no sale aquí.
+        const itemAnimalesCN = excluido => sellosCN('animales', 8, '¿Es un animal diurno o nocturno? Marca.',
+            mezclaCN(animalesCN.filter(a => a.id !== excluido), 4, a => a.diurno).map(a => ({
+                figura: `<img class="cn-foto" src="${fotoCN1(a.id)}" alt="${a.nombre}" loading="lazy">`, texto: a.nombre,
+                pregunta: `${a.nombre}: ¿diurno o nocturno?`, respuestaCorrecta: a.diurno ? '☀️ Diurno' : '🌙 Nocturno',
+                explicacion: a.diurno ? `${a.nombre}: diurno, está activo principalmente en el día.` : `${a.nombre}: nocturno, realiza casi todas sus actividades en la noche.`
+            })), ['☀️ Diurno', '🌙 Nocturno']);
+
+        const itemNocturnoCN = animal => {
+            const encabezado = `<img src="${fotoCN1(animal.id)}" alt="${animal.nombre}" loading="lazy"><span>${animal.nombre === 'Chinchilla' ? 'La chinchilla' : 'El ' + animal.nombre.toLowerCase()} es un animal nocturno. ¿Cuándo hace cada cosa? Pon ☀️ o 🌙.</span>`;
+            return sellosCN('nocturno', 9, '', mezclaCN(accionesNocturnoCN, 3, a => a.dia).map(a => ({
+                encabezadoHtml: encabezado, figura: `<div class="cn-emoji">${a.e}</div>`, texto: a.texto,
+                pregunta: `${animal.nombre} (nocturno): ${a.texto.toLowerCase()}`, respuestaCorrecta: a.dia ? DIA_NOCHE_CN[0] : DIA_NOCHE_CN[1],
+                explicacion: a.dia ? 'Los animales nocturnos duermen y descansan de día.' : 'De noche los animales nocturnos cazan, buscan alimento, se desplazan y están más activos.'
+            })), DIA_NOCHE_CN);
+        };
+
+        const pruebaCN1 = () => {
+            const nocturno = algElegir(animalesCN.filter(a => !a.diurno));
+            return itemLuminosidadCN().concat(itemRotacionCN(), itemCieloCN(), itemEntornoCN(), itemMomentosCN(),
+                itemActividadesCN(), itemDescribirCN(), itemAnimalesCN(nocturno.id), itemNocturnoCN(nocturno));
+        };
+
+        // ---------- Bloques agrupados ----------
+        function botonesCN(o, modo, ctx, clases) {
+            if (modo === 'pdf') return o.ej.opciones.map(op => `<span class="cn-pdf-op">☐ ${op}</span>`).join('');
+            return o.ej.opciones.map((op, i) => ctx.boton(o.idx, i, clases ? `<span class="cn-op-${clases[op]}">${op}</span>` : op)).join('');
+        }
+
+        function dibujarGrupoCN(items, modo, ctx) {
+            const ej = items[0].ej;
+            if (ej.vista === 'cielo') {
+                const parte = p => items.find(o => o.ej.parte === p);
+                const panel = (titulo, color, astro) => `<div class="cn-cielo-panel">
+                    <div class="cn-cielo-titulo">${titulo}</div>
+                    <div class="cn-cielo"><span class="cn-astro cn-astro-sol">☀️</span><span class="cn-astro cn-astro-estrellas">⭐✨⭐</span><span class="cn-astro cn-astro-luna">🌙⭐</span><div class="cn-suelo"></div></div>
+                    <div class="cn-cielo-fila">Pinta el cielo:<div class="cn-botones">${botonesCN(parte(color), modo, ctx, CLASES_CIELO_CN)}</div></div>
+                    <div class="cn-cielo-fila">Dibuja lo que se ve:<div class="cn-botones">${botonesCN(parte(astro), modo, ctx, CLASES_CIELO_CN)}</div></div>
+                </div>`;
+                return `<div class="cn-encabezado">Representa el cielo de día y de noche: elige cómo pintarlo y qué dibujar.</div>
+                    <div class="cn-cielos">${panel('☀️ Día', 'diaColor', 'diaAstro')}${panel('🌙 Noche', 'nocheColor', 'nocheAstro')}</div>`;
+            }
+            if (ej.vista === 'descripcion') {
+                return `<div class="cn-encabezado">Observa la imagen y completa cada frase.</div>
+                    <div class="cn-desc"><div>${ej.figura}</div><div>${items.map((o, k) =>
+                        `<div class="cn-frase">${k + 1}. ${o.ej.frase.antes} ${modo === 'pdf' ? botonesCN(o, modo, ctx) : `<span class="cn-botones">${botonesCN(o, modo, ctx)}</span>`}${o.ej.frase.despues}</div>`).join('')}</div></div>`;
+            }
+            const encabezado = ej.encabezadoHtml || ecEsc(ej.encabezado);
+            return `<div class="cn-encabezado">${encabezado}</div><div class="cn-sellos">${items.map(o =>
+                `<div class="cn-sello">${o.ej.figura}<div class="cn-sello-texto">${ecEsc(o.ej.texto)}</div><div class="cn-botones">${botonesCN(o, modo, ctx)}</div></div>`).join('')}</div>`;
+        }
+
+        const familiaCN1 = {
+            id: 'cn1', grado: '1', contenedor: 'modulos-ciencias1', menu: 'menu-1basico-dianoche', prefijo: 'El día y la noche: ',
+            encabezado: 'El día y la noche &mdash; Ciencias Naturales &mdash; 1&deg; Básico',
+            puntos: 1, columnaNota: 'Para recordar', estiloImpresion: ESTILO_CN1, dibujarGrupo: dibujarGrupoCN,
+            secciones: {
+                item1: { titulo: 'Ítem 1: ¿Día o noche en la Tierra?', emoji: '🌍', color: '#2d7d9a' },
+                item2: { titulo: 'Ítem 2: ¿Por qué hay día y noche?', emoji: '🔄', color: '#1a3c6e' },
+                item3: { titulo: 'Ítem 3: El cielo de día y de noche', emoji: '🎨', color: '#6b4c9a' },
+                item4: { titulo: 'Ítem 4: Actividades y su entorno', emoji: '🔎', color: '#2f6f4e' },
+                item5: { titulo: 'Ítem 5: Momentos del día', emoji: '🌅', color: '#c98a00', intro: 'Ordena del 1 al 4, desde el amanecer hasta la noche. Fíjate en la luz y en dónde está el Sol.' },
+                item6: { titulo: 'Ítem 6: ¿Qué hacemos de día y de noche?', emoji: '🧒', color: '#a05a2c' },
+                item7: { titulo: 'Ítem 7: Observa y describe', emoji: '👀', color: '#2d7d9a' },
+                item8: { titulo: 'Ítem 8: Animales diurnos y nocturnos', emoji: '🦙', color: '#2f6f4e' },
+                item9: { titulo: 'Ítem 9: Un animal nocturno', emoji: '🌙', color: '#1a3c6e' }
+            },
+            indicadores: {
+                1: 'Reconoce el día y la noche según la luminosidad del planeta Tierra.',
+                2: 'Identifica el día y la noche como efectos del movimiento de la Tierra (rotación).',
+                3: 'Representa el cielo con sus elementos y astros durante el día y la noche.',
+                4: 'Diferencia una actividad correspondiente al día y la noche, reconociendo los elementos del entorno.',
+                5: 'Secuencia los momentos del día según su luminosidad, posición aparente del Sol y actividades de los seres vivos.',
+                6: 'Reconoce las actividades que se realizan generalmente de día y de noche.',
+                7: 'Observa y describe una imagen según los efectos del día y la noche.',
+                8: 'Diferencia animales diurnos y nocturnos.',
+                9: 'Reconoce las actividades que realiza un animal nocturno, diferenciándolas de sus acciones diurnas (dormir y descansar).'
+            },
+            actividades: {
+                rotacion: { titulo: '🔄 La rotación corregida', html: htmlRotacionCN, instruccion: 'Toca la palabra que falta y después el espacio. Para sacarla, toca el espacio.' },
+                secuencia: { titulo: '🌅 Los momentos del día corregidos', html: htmlSecuenciaCN, etiquetaFichas: 'Números', instruccion: 'Toca un número y después el dibujo. Para sacarlo, toca el dibujo.' }
+            },
+            definiciones: {
+                cn1Prueba: {
+                    titulo: 'Prueba de Práctica', emoji: '📝', porItem: true, generar: pruebaCN1,
+                    intro: 'Una prueba de 30 puntos con los 9 indicadores de la pauta, con actividades como las del libro: poner ☀️ o 🌙, ordenar los momentos del día, pintar el cielo, completar y marcar. Cada respuesta correcta vale 1 punto. Cada vez que presiones «Nuevos Ejercicios» cambian las imágenes y las preguntas.',
+                    instruccionPdf: 'Marca o escribe en cada actividad. Cada respuesta vale 1 punto.'
+                }
+            }
+        };
+
+        const submodulosCN1 = Object.keys(familiaCN1.definiciones).map(clave => crearSubmoduloEstudio(familiaCN1, clave));
+
+        // ---------- Contenidos: dibujos y tarjetas ----------
+        (function dibujarContenidosCN1() {
+            const poner = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
+            poner('cn1-escenas', `<div class="cn-tarjeta">${svgEscenaCN(true)}De día</div><div class="cn-tarjeta">${svgEscenaCN(false)}De noche</div>`);
+            poner('cn1-globo', svgGloboCN(true));
+            poner('cn1-rotacion', svgRotacionCN());
+            poner('cn1-momentos', ['amanecer', 'mediodia', 'anochecer', 'noche'].map(m =>
+                `<div class="cn-tarjeta">${svgMomentoCN(m)}${MOMENTOS_CN[m].nombre}</div>`).join(''));
+            const tarjeta = a => `<div class="cn-tarjeta"><img src="img/ciencias1/${a.id}.jpg" alt="${a.nombre}" loading="lazy">${a.nombre}</div>`;
+            const lechuza = { id: 'lechuza', nombre: 'Lechuza' };
+            const murcielago = { id: 'murcielago', nombre: 'Murciélago' };
+            poner('cn1-diurnos', animalesCN.filter(a => a.diurno).map(tarjeta).join(''));
+            poner('cn1-nocturnos', animalesCN.filter(a => !a.diurno).concat([lechuza, murcielago]).map(tarjeta).join(''));
+        })();
+
+        // Todas estas fotos tienen licencia libre o están en el dominio público.
+        listarCreditosEstudio('cn1-lista-creditos', [
+            ['Lama glama Laguna Colorada 2.jpg', 'kallerna', 'CC BY-SA 4.0'],
+            ['Male Magellanic woodpecker (Campephilus magellanicus).jpg', 'Kognos', 'CC BY-SA 4.0'],
+            ['Coypu (Myocastor coypus coypus) feeding Tricao.jpg', 'Charles J. Sharp', 'CC BY-SA 4.0'],
+            ['Green-backed firecrown (Sephanoides sephaniodes) female Tricao.jpg', 'Charles J. Sharp', 'CC BY-SA 4.0'],
+            ['Southern lapwing (Vanellus chilensis cayennensis).jpg', 'Charles J. Sharp', 'CC BY-SA 4.0'],
+            ['Chinchilla lanigera1.jpg', 'Trurl66', 'Dominio público'],
+            ['Dromiciops gliroides II.jpg', 'Nelson Atencio', 'CC BY 4.0'],
+            ['Tucuquere Bubo magellanicus (cropped).jpg', 'Milodon3', 'CC BY-SA 4.0'],
+            ['Austral Pygmy-owl (Glaucidium nanum).jpg', 'John Spooner', 'CC BY 2.0'],
+            ['Tyto alba (Scopoli, 1769).jpg', 'Michael Gäbler', 'CC BY 3.0'],
+            ['Myotis bechsteinii-flying.jpg', 'Dietmar Nill', 'CC BY 2.5'],
+            ['Nymphaea alba in Duisburg.jpg', 'DerHexer', 'CC BY-SA 3.0'],
+            ['Gazania rigens-1.jpg', 'Alvesgaspar', 'CC BY 2.5'],
+            ['Mirabilis jalapa 01.JPG', 'Prenn', 'CC BY-SA 3.0'],
+            ['Flower Queen Of The Night "Epiphyllum Oxypetalum".jpg', 'Adriano Makoto Suzuki', 'CC BY 2.0']
+        ]);
+
+        // ============================================================
         // ============ FRACCIONES (5° BÁSICO) ========================
         // ============================================================
         // Amplificar, simplificar, sumar y restar fracciones propias. En las sumas y restas los
@@ -17020,7 +17645,8 @@
             ...submodulosDino,
             ...submodulosOrto5,
             ...submodulosToys,
-            ...submodulosP7
+            ...submodulosP7,
+            ...submodulosCN1
         ];
 
         function guardarEstadoModulo5(m) {
