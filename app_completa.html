@@ -15598,7 +15598,7 @@
             { id: 'tucuquere', nombre: 'Tucúquere', diurno: false }, { id: 'chuncho', nombre: 'Chuncho', diurno: false }
         ];
         const accionesNocturnoCN = [
-            { e: '🦉', texto: 'Sale a cazar', dia: false }, { e: '🍽️', texto: 'Busca su alimento', dia: false },
+            { e: '🎯', texto: 'Sale a cazar', dia: false }, { e: '🍽️', texto: 'Busca su alimento', dia: false },
             { e: '🌲', texto: 'Se desplaza de un lugar a otro', dia: false }, { e: '⚡', texto: 'Está más activo', dia: false },
             { e: '😴', texto: 'Duerme', dia: true }, { e: '🪹', texto: 'Descansa en su refugio', dia: true }
         ];
@@ -15611,7 +15611,7 @@
             }
         }
 
-        const DIA_NOCHE_CN = ['☀️ Día', '🌙 Noche'];
+        const DIA_NOCHE_CN = ['Día', 'Noche'];
 
         function sellosCN(grupo, item, encabezado, filas, opciones) {
             return filas.map(f => Object.assign({
@@ -15654,7 +15654,7 @@
             ];
         };
 
-        const itemEntornoCN = () => sellosCN('entorno', 4, 'Mira el entorno de cada actividad. Pon ☀️ si ocurre de día o 🌙 si ocurre de noche.',
+        const itemEntornoCN = () => sellosCN('entorno', 4, 'Mira el entorno de cada actividad. Marca si ocurre de día o de noche.',
             mezclaCN(actividadesEntornoCN, 3, a => a.dia).map(a => ({
                 figura: svgActividadCN(a), texto: a.texto, pregunta: `¿De día o de noche? ${a.texto}`,
                 respuestaCorrecta: a.dia ? DIA_NOCHE_CN[0] : DIA_NOCHE_CN[1],
@@ -15678,7 +15678,7 @@
                 `${cajaCompletar(lista, 'secuencia', ej.nodo, ej.respuestaCorrecta, modo, opciones).replace(/<span class="mapa-num">\d+<\/span>/, '')}</div>`).join('')}</div>`;
         }
 
-        const itemActividadesCN = () => sellosCN('actividades', 6, '¿Cuándo se hace generalmente cada actividad? Pon ☀️ o 🌙.',
+        const itemActividadesCN = () => sellosCN('actividades', 6, '¿Cuándo se hace generalmente cada actividad? Marca Día o Noche.',
             mezclaCN(actividadesGeneralesCN, 4, a => a.dia).map(a => ({
                 figura: `<div class="cn-emoji">${a.e}</div>`, texto: a.texto, pregunta: `¿De día o de noche? ${a.texto}`,
                 respuestaCorrecta: a.dia ? DIA_NOCHE_CN[0] : DIA_NOCHE_CN[1],
@@ -15708,12 +15708,12 @@
         const itemAnimalesCN = excluido => sellosCN('animales', 8, '¿Es un animal diurno o nocturno? Marca.',
             mezclaCN(animalesCN.filter(a => a.id !== excluido), 4, a => a.diurno).map(a => ({
                 figura: `<img class="cn-foto" src="${fotoCN1(a.id)}" alt="${a.nombre}" loading="lazy">`, texto: a.nombre,
-                pregunta: `${a.nombre}: ¿diurno o nocturno?`, respuestaCorrecta: a.diurno ? '☀️ Diurno' : '🌙 Nocturno',
+                pregunta: `${a.nombre}: ¿diurno o nocturno?`, respuestaCorrecta: a.diurno ? 'Diurno' : 'Nocturno',
                 explicacion: a.diurno ? `${a.nombre}: diurno, está activo principalmente en el día.` : `${a.nombre}: nocturno, realiza casi todas sus actividades en la noche.`
-            })), ['☀️ Diurno', '🌙 Nocturno']);
+            })), ['Diurno', 'Nocturno']);
 
         const itemNocturnoCN = animal => {
-            const encabezado = `<img src="${fotoCN1(animal.id)}" alt="${animal.nombre}" loading="lazy"><span>${animal.nombre === 'Chinchilla' ? 'La chinchilla' : 'El ' + animal.nombre.toLowerCase()} es un animal nocturno. ¿Cuándo hace cada cosa? Pon ☀️ o 🌙.</span>`;
+            const encabezado = `<img src="${fotoCN1(animal.id)}" alt="${animal.nombre}" loading="lazy"><span>${animal.nombre === 'Chinchilla' ? 'La chinchilla' : 'El ' + animal.nombre.toLowerCase()} es un animal nocturno. ¿Cuándo hace cada cosa? Marca Día o Noche.</span>`;
             return sellosCN('nocturno', 9, '', mezclaCN(accionesNocturnoCN, 3, a => a.dia).map(a => ({
                 encabezadoHtml: encabezado, figura: `<div class="cn-emoji">${a.e}</div>`, texto: a.texto,
                 pregunta: `${animal.nombre} (nocturno): ${a.texto.toLowerCase()}`, respuestaCorrecta: a.dia ? DIA_NOCHE_CN[0] : DIA_NOCHE_CN[1],
@@ -15769,7 +15769,7 @@
                 item6: { titulo: 'Ítem 6: ¿Qué hacemos de día y de noche?', emoji: '🧒', color: '#a05a2c' },
                 item7: { titulo: 'Ítem 7: Observa y describe', emoji: '👀', color: '#2d7d9a' },
                 item8: { titulo: 'Ítem 8: Animales diurnos y nocturnos', emoji: '🦙', color: '#2f6f4e' },
-                item9: { titulo: 'Ítem 9: Un animal nocturno', emoji: '🌙', color: '#1a3c6e' }
+                item9: { titulo: 'Ítem 9: Un animal nocturno', emoji: '🐾', color: '#1a3c6e' }
             },
             indicadores: {
                 1: 'Reconoce el día y la noche según la luminosidad del planeta Tierra.',
@@ -15789,7 +15789,7 @@
             definiciones: {
                 cn1Prueba: {
                     titulo: 'Prueba de Práctica', emoji: '📝', porItem: true, generar: pruebaCN1,
-                    intro: 'Una prueba de 30 puntos con los 9 indicadores de la pauta, con actividades como las del libro: poner ☀️ o 🌙, ordenar los momentos del día, pintar el cielo, completar y marcar. Cada respuesta correcta vale 1 punto. Cada vez que presiones «Nuevos Ejercicios» cambian las imágenes y las preguntas.',
+                    intro: 'Una prueba de 30 puntos con los 9 indicadores de la pauta, con actividades como las del libro: marcar día o noche, ordenar los momentos del día, pintar el cielo, completar y marcar. Cada respuesta correcta vale 1 punto. Cada vez que presiones «Nuevos Ejercicios» cambian las imágenes y las preguntas.',
                     instruccionPdf: 'Marca o escribe en cada actividad. Cada respuesta vale 1 punto.'
                 }
             }
